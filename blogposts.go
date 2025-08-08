@@ -1,9 +1,16 @@
 package blogposts
 
-import "testing/fstest"
+import (
+	"io/fs"
+)
 
 type Post struct{}
 
-func NewPostFromFS(fileSystem fstest.MapFS) []Post {
-	return nil
+func NewPostFromFS(fileSystem fs.FS) []Post {
+	dir, _ := fs.ReadDir(fileSystem, ".")
+	var posts []Post
+	for range dir {
+		posts = append(posts, Post{})
+	}
+	return posts
 }
